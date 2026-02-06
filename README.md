@@ -1,33 +1,21 @@
-# Morning Fuel Trend Toy (FastAPI)
+# Morning Fuel Trend Toy (Python CLI)
 
-A tiny, runnable app inspired by the daily viral AI trend. Paste any trend snippet and:
+A tiny, runnable CLI inspired by the daily viral AI trend.
 
-- `POST /extract` → pulls hashtags, @mentions, and URLs
-- `POST /spark` → returns 5 quick app ideas (offline, rule-based)
-
-## Setup
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+It works **offline** (no dependencies):
+- `extract` → pull hashtags, @mentions, and URLs
+- `spark` → generate 5 quick app ideas (rule-based)
 
 ## Run
 
 ```bash
-uvicorn app:app --reload --port 8000
+python3 trend_toy.py extract "New #AI agent demo by @someone https://example.com"
+python3 trend_toy.py spark "People are sharing agent workflows for code review"
 ```
 
-Open: http://127.0.0.1:8000
+## Output
 
-## Example
-
-```bash
-curl -s http://127.0.0.1:8000/extract \
-  -H 'content-type: application/json' \
-  -d '{"text":"New #AI agent demo by @someone https://example.com"}'
-```
+JSON printed to stdout.
 
 ## License
 
